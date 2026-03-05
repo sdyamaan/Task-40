@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Axiom Docs — Isometric Grid</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=jet-brains-mono@400,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ░░ CANVAS BG ░░ -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<!-- ░░ NOISE LAYER ░░ -->
+<div class="noise" aria-hidden="true"></div>
+
+<!-- ░░ TOPBAR ░░ -->
+<nav class="topbar" role="navigation" aria-label="Primary navigation">
+  <div class="topbar__left">
+    <div class="topbar__logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <path d="M13 1L25 7.5V18.5L13 25L1 18.5V7.5L13 1Z" fill="url(#logoGrad)" stroke="rgba(0,255,200,0.2)" stroke-width="0.5"/>
+        <path d="M13 6L20 9.8V17.2L13 21L6 17.2V9.8L13 6Z" fill="rgba(0,255,200,0.1)" stroke="rgba(0,255,200,0.3)" stroke-width="0.5"/>
+        <circle cx="13" cy="13" r="2.5" fill="rgba(0,255,200,0.9)"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="1" y1="1" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00ffc8" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#00a3ff" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="topbar__wordmark">axiom<span class="topbar__version">docs</span></span>
+    </div>
+    <div class="topbar__divider" aria-hidden="true"></div>
+    <span class="topbar__tag">v4.2.0</span>
+  </div>
+
+  <div class="topbar__center">
+    <div class="search-bar" role="search">
+      <i class="bi bi-search search-bar__icon" aria-hidden="true"></i>
+      <input type="text" class="search-bar__input" placeholder="Search documentation…" aria-label="Search documentation"/>
+      <kbd class="search-bar__kbd">⌘K</kbd>
+    </div>
+  </div>
+
+  <div class="topbar__right">
+    <button class="topbar__btn" aria-label="GitHub">
+      <i class="bi bi-github"></i>
+    </button>
+    <button class="topbar__btn" aria-label="Discord">
+      <i class="bi bi-discord"></i>
+    </button>
+    <div class="topbar__divider" aria-hidden="true"></div>
+    <div class="topbar__theme-toggle" id="themeToggle" role="switch" aria-checked="true" aria-label="Dark mode" tabindex="0">
+      <i class="bi bi-moon-stars-fill"></i>
+    </div>
+    <a href="#" class="topbar__cta">
+      Get Started <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- ░░ HERO SECTION ░░ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero__iso-scene" aria-hidden="true">
+    <!-- Isometric platform rendered by JS canvas overlay -->
+    <div class="iso-block iso-block--glow" style="--ix:0;--iy:0;--iz:2;--c:#00ffc8"></div>
+    <div class="iso-block" style="--ix:1;--iy:0;--iz:1;--c:#00a3ff"></div>
+    <div class="iso-block" style="--ix:2;--iy:0;--iz:0;--c:#7c5cff"></div>
+    <div class="iso-block" style="--ix:0;--iy:1;--iz:1;--c:#00a3ff"></div>
+    <div class="iso-block" style="--ix:1;--iy:1;--iz:2;--c:#00ffc8"></div>
+    <div class="iso-block" style="--ix:2;--iy:1;--iz:1;--c:#7c5cff"></div>
+    <div class="iso-block" style="--ix:0;--iy:2;--iz:0;--c:#7c5cff"></div>
+    <div class="iso-block" style="--ix:1;--iy:2;--iz:1;--c:#00a3ff"></div>
+    <div class="iso-block iso-block--glow" style="--ix:2;--iy:2;--iz:3;--c:#00ffc8"></div>
+  </div>
+
+  <div class="hero__content">
+    <div class="hero__badge">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      New in v4.2 — Streaming API &amp; Edge Runtime
+    </div>
+    <h1 class="hero__title" id="heroTitle">
+      Build faster.<br/>
+      <span class="hero__title--accent">Ship with confidence.</span>
+    </h1>
+    <p class="hero__sub">Everything you need to integrate Axiom into your stack — from quickstart guides to deep API references, all in one place.</p>
+    <div class="hero__actions">
+      <a href="#grid" class="btn-primary">
+        <i class="bi bi-terminal-fill"></i> Quick Start
+      </a>
+      <a href="#grid" class="btn-ghost">
+        <i class="bi bi-play-circle-fill"></i> Watch Demo
+      </a>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><span>40k+</span>Developers</div>
+      <div class="stat-div" aria-hidden="true"></div>
+      <div class="stat"><span>200+</span>Integrations</div>
+      <div class="stat-div" aria-hidden="true"></div>
+      <div class="stat"><span>99.9%</span>Uptime</div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FILTER BAR ░░ -->
+<div class="filter-bar" role="toolbar" aria-label="Documentation categories">
+  <button class="filter-btn filter-btn--active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="api">API Reference</button>
+  <button class="filter-btn" data-filter="guide">Guides</button>
+  <button class="filter-btn" data-filter="sdk">SDKs</button>
+  <button class="filter-btn" data-filter="example">Examples</button>
+  <button class="filter-btn" data-filter="tutorial">Tutorials</button>
+</div>
+
+<!-- ░░ ISOMETRIC DOCS GRID ░░ -->
+<main class="iso-grid" id="grid" role="main" aria-label="Documentation grid">
+
+  <!-- CARD 1 — Quickstart (Featured / Large) -->
+  <article class="iso-card iso-card--featured" data-category="guide" tabindex="0" aria-label="Quickstart Guide">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+      <div class="iso-card__grid-lines"></div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#00ffc8">
+          <i class="bi bi-rocket-takeoff-fill"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#00ffc8">Guide</span>
+          <span class="iso-card__time"><i class="bi bi-clock"></i> 5 min read</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">Quickstart</h2>
+      <p class="iso-card__desc">Install the SDK, authenticate your first request, and send events to Axiom in under 5 minutes.</p>
+      <div class="iso-card__code-preview">
+        <div class="code-line"><span class="code-kw">npm</span> <span class="code-str">install @axiom/sdk</span></div>
+        <div class="code-line"><span class="code-kw">import</span> <span class="code-id">Axiom</span> <span class="code-kw">from</span> <span class="code-str">'@axiom/sdk'</span></div>
+        <div class="code-line"><span class="code-id">const</span> <span class="code-fn">axiom</span> <span class="code-op">=</span> <span class="code-kw">new</span> <span class="code-id">Axiom</span><span class="code-op">(</span><span class="code-str">'API_KEY'</span><span class="code-op">)</span></div>
+      </div>
+      <div class="iso-card__footer">
+        <div class="iso-card__langs">
+          <span class="lang-badge" style="--lc:#f7df1e">JS</span>
+          <span class="lang-badge" style="--lc:#3776ab">Py</span>
+          <span class="lang-badge" style="--lc:#00acd7">Go</span>
+        </div>
+        <a href="#" class="iso-card__link" aria-label="Open Quickstart Guide">
+          Open <i class="bi bi-arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 2 — REST API -->
+  <article class="iso-card" data-category="api" tabindex="0" aria-label="REST API Reference">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+      <div class="iso-card__grid-lines"></div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#00a3ff">
+          <i class="bi bi-braces-asterisk"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#00a3ff">API</span>
+          <span class="iso-card__badge-new">Updated</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">REST API Reference</h2>
+      <p class="iso-card__desc">Full HTTP API documentation with request/response schemas, error codes, and interactive playground.</p>
+      <div class="iso-card__endpoint-list">
+        <div class="endpoint"><span class="method method--get">GET</span><span>/v1/datasets</span></div>
+        <div class="endpoint"><span class="method method--post">POST</span><span>/v1/ingest</span></div>
+        <div class="endpoint"><span class="method method--delete">DEL</span><span>/v1/datasets/:id</span></div>
+      </div>
+      <div class="iso-card__footer">
+        <div class="iso-card__stat-row">
+          <span class="mini-stat"><i class="bi bi-lightning-fill"></i> 48 endpoints</span>
+        </div>
+        <a href="#" class="iso-card__link">Explore <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 3 — Node.js SDK -->
+  <article class="iso-card" data-category="sdk" tabindex="0" aria-label="Node.js SDK">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#68a063">
+          <i class="bi bi-node-plus-fill"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#68a063">SDK</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">Node.js SDK</h2>
+      <p class="iso-card__desc">Type-safe client with built-in retries, batching, and full TypeScript support.</p>
+      <div class="iso-card__footer">
+        <span class="mini-stat"><i class="bi bi-download"></i> 2.4M/mo</span>
+        <a href="#" class="iso-card__link">Docs <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 4 — Python SDK -->
+  <article class="iso-card" data-category="sdk" tabindex="0" aria-label="Python SDK">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#3776ab">
+          <i class="bi bi-filetype-py"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#3776ab">SDK</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">Python SDK</h2>
+      <p class="iso-card__desc">Async-first Python client with Pandas &amp; Polars DataFrame support for data pipelines.</p>
+      <div class="iso-card__footer">
+        <span class="mini-stat"><i class="bi bi-download"></i> 890k/mo</span>
+        <a href="#" class="iso-card__link">Docs <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 5 — Authentication (Medium) -->
+  <article class="iso-card iso-card--medium" data-category="guide" tabindex="0" aria-label="Authentication Guide">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+      <div class="iso-card__grid-lines"></div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#ffd166">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#ffd166">Guide</span>
+          <span class="iso-card__time"><i class="bi bi-clock"></i> 8 min</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">Authentication &amp; Access Control</h2>
+      <p class="iso-card__desc">API tokens, OAuth 2.0 flows, RBAC policies, and team-level access management with audit logs.</p>
+      <ul class="iso-card__checklist">
+        <li><i class="bi bi-check2-circle"></i> API key rotation</li>
+        <li><i class="bi bi-check2-circle"></i> OAuth 2.0 / PKCE</li>
+        <li><i class="bi bi-check2-circle"></i> SAML SSO</li>
+      </ul>
+      <div class="iso-card__footer">
+        <a href="#" class="iso-card__link">Read Guide <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 6 — Webhooks -->
+  <article class="iso-card" data-category="api" tabindex="0" aria-label="Webhooks">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#ff6b6b">
+          <i class="bi bi-broadcast-pin"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#ff6b6b">API</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">Webhooks</h2>
+      <p class="iso-card__desc">Real-time event delivery with retry logic, HMAC verification, and delivery logs.</p>
+      <div class="iso-card__footer">
+        <span class="mini-stat"><i class="bi bi-arrow-repeat"></i> 3 retries</span>
+        <a href="#" class="iso-card__link">Docs <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 7 — GraphQL -->
+  <article class="iso-card" data-category="api" tabindex="0" aria-label="GraphQL API">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#e535ab">
+          <i class="bi bi-diagram-3-fill"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#e535ab">API</span>
+          <span class="iso-card__badge-new">Beta</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">GraphQL API</h2>
+      <p class="iso-card__desc">Flexible querying with subscriptions for real-time data streaming via WebSocket transport.</p>
+      <div class="iso-card__footer">
+        <span class="mini-stat"><i class="bi bi-activity"></i> Subscriptions</span>
+        <a href="#" class="iso-card__link">Explore <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 8 — Next.js Tutorial -->
+  <article class="iso-card iso-card--medium" data-category="tutorial" tabindex="0" aria-label="Next.js Integration Tutorial">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+      <div class="iso-card__grid-lines"></div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#ffffff">
+          <i class="bi bi-triangle-fill"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#fff">Tutorial</span>
+          <span class="iso-card__time"><i class="bi bi-clock"></i> 15 min</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">Next.js + Axiom</h2>
+      <p class="iso-card__desc">Log every request, error, and user action from your Next.js app — App Router &amp; Pages Router supported.</p>
+      <div class="iso-card__code-preview">
+        <div class="code-line"><span class="code-kw">import</span> <span class="code-op">{</span> <span class="code-id">withAxiom</span> <span class="code-op">}</span> <span class="code-kw">from</span> <span class="code-str">'next-axiom'</span></div>
+        <div class="code-line"><span class="code-kw">export default</span> <span class="code-fn">withAxiom</span><span class="code-op">(</span><span class="code-id">config</span><span class="code-op">)</span></div>
+      </div>
+      <div class="iso-card__footer">
+        <div class="iso-card__langs">
+          <span class="lang-badge" style="--lc:#f7df1e">TS</span>
+        </div>
+        <a href="#" class="iso-card__link">Start Tutorial <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 9 — Edge Runtime -->
+  <article class="iso-card" data-category="example" tabindex="0" aria-label="Edge Runtime Example">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+    </div>
+    <div class="iso-card__body">
+      <div class="iso-card__header">
+        <div class="iso-card__icon-wrap" style="--accent:#00ffc8">
+          <i class="bi bi-lightning-charge-fill"></i>
+        </div>
+        <div class="iso-card__meta">
+          <span class="iso-card__tag" style="--accent:#00ffc8">Example</span>
+          <span class="iso-card__badge-new">New</span>
+        </div>
+      </div>
+      <h2 class="iso-card__title">Edge Runtime</h2>
+      <p class="iso-card__desc">Zero-latency logging from Cloudflare Workers, Vercel Edge, and Deno Deploy environments.</p>
+      <div class="iso-card__footer">
+        <span class="mini-stat"><i class="bi bi-globe2"></i> Multi-region</span>
+        <a href="#" class="iso-card__link">View <i class="bi bi-arrow-up-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 10 — Changelog / CTA Card -->
+  <article class="iso-card iso-card--cta" data-category="guide" tabindex="0" aria-label="Changelog">
+    <div class="iso-card__scene" aria-hidden="true">
+      <div class="iso-card__cube">
+        <div class="cube-face cube-face--top"></div>
+        <div class="cube-face cube-face--left"></div>
+        <div class="cube-face cube-face--right"></div>
+      </div>
+      <div class="iso-card__grid-lines"></div>
+    </div>
+    <div class="iso-card__body">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div class="iso-card__icon-wrap iso-card__icon-wrap--lg" style="--accent:#7c5cff">
+        <i class="bi bi-stars"></i>
+      </div>
+      <h2 class="iso-card__title">What's New in v4.2</h2>
+      <p class="iso-card__desc">Streaming API, Edge Runtime support, new dashboard, and 12 DX improvements based on your feedback.</p>
+      <a href="#" class="btn-primary btn-primary--sm">
+        Read Changelog <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+  </article>
+
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="docs-footer" role="contentinfo">
+  <div class="docs-footer__inner">
+    <div class="footer-brand">
+      <svg width="20" height="20" viewBox="0 0 26 26" fill="none">
+        <path d="M13 1L25 7.5V18.5L13 25L1 18.5V7.5L13 1Z" fill="url(#fg2)" stroke="rgba(0,255,200,0.2)" stroke-width="0.5"/>
+        <circle cx="13" cy="13" r="2.5" fill="rgba(0,255,200,0.9)"/>
+        <defs>
+          <linearGradient id="fg2" x1="1" y1="1" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00ffc8" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#00a3ff" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>axiom docs</span>
+    </div>
+    <p>Built with ♥ for developers. MIT Licensed. Open source on <a href="#" class="footer-link">GitHub <i class="bi bi-github"></i></a></p>
+    <div class="footer-links">
+      <a href="#" class="footer-link">API Status</a>
+      <a href="#" class="footer-link">Community</a>
+      <a href="#" class="footer-link">Blog</a>
+      <a href="#" class="footer-link">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
